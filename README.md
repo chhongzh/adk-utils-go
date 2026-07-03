@@ -2,7 +2,7 @@
 
 # ADK Utils Go
 
-Utilities and implementations for [Google's Agent Development Kit (ADK)](https://google.github.io/adk-docs/) in Go.
+Utilities and implementations for [Google's Agent Development Kit (ADK)](https://google.github.io/adk-docs/) v2 in Go.
 
 This repository provides production-ready implementations for:
 
@@ -37,7 +37,20 @@ This repository provides production-ready implementations for:
 ## Installation
 
 ```bash
-go get github.com/achetronic/adk-utils-go
+go get github.com/achetronic/adk-utils-go/v2
+```
+
+This release tracks Google ADK v2 and uses the Go major-version module path
+`github.com/achetronic/adk-utils-go/v2`.
+
+## Migration From v1
+
+If you were importing the pre-v2 module path, update your imports to add `/v2`:
+
+```go
+import genaiopenai "github.com/achetronic/adk-utils-go/v2/genai/openai"
+import memorypostgres "github.com/achetronic/adk-utils-go/v2/memory/postgres"
+import sessionredis "github.com/achetronic/adk-utils-go/v2/session/redis"
 ```
 
 ## LLM Clients
@@ -47,7 +60,7 @@ go get github.com/achetronic/adk-utils-go
 Works with OpenAI API and any OpenAI-compatible API (Ollama, OpenRouter, Azure OpenAI, etc.):
 
 ```go
-import genaiopenai "github.com/achetronic/adk-utils-go/genai/openai"
+import genaiopenai "github.com/achetronic/adk-utils-go/v2/genai/openai"
 
 llmModel := genaiopenai.New(genaiopenai.Config{
     APIKey:    os.Getenv("OPENAI_API_KEY"),
@@ -66,7 +79,7 @@ agent, _ := llmagent.New(llmagent.Config{
 Native Anthropic Claude support:
 
 ```go
-import genaianthropic "github.com/achetronic/adk-utils-go/genai/anthropic"
+import genaianthropic "github.com/achetronic/adk-utils-go/v2/genai/anthropic"
 
 llmModel := genaianthropic.New(genaianthropic.Config{
     APIKey:    os.Getenv("ANTHROPIC_API_KEY"),
@@ -145,7 +158,7 @@ Both clients support:
 Persistent session storage with Redis:
 
 ```go
-import sessionredis "github.com/achetronic/adk-utils-go/session/redis"
+import sessionredis "github.com/achetronic/adk-utils-go/v2/session/redis"
 
 sessionService, _ := sessionredis.NewRedisSessionService(sessionredis.RedisSessionServiceConfig{
     Addr:     "localhost:6379",
@@ -165,7 +178,7 @@ runner, _ := runner.New(runner.Config{
 Long-term memory with semantic search:
 
 ```go
-import memorypostgres "github.com/achetronic/adk-utils-go/memory/postgres"
+import memorypostgres "github.com/achetronic/adk-utils-go/v2/memory/postgres"
 
 memoryService, _ := memorypostgres.NewPostgresMemoryService(ctx, memorypostgres.PostgresMemoryServiceConfig{
     ConnString: "postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable",
@@ -186,7 +199,7 @@ runner, _ := runner.New(runner.Config{
 Give agents explicit control over long-term memory:
 
 ```go
-import memorytools "github.com/achetronic/adk-utils-go/tools/memory"
+import memorytools "github.com/achetronic/adk-utils-go/v2/tools/memory"
 
 memoryToolset, _ := memorytools.NewToolset(memorytools.ToolsetConfig{
     MemoryService: memoryService,
@@ -208,7 +221,7 @@ The toolset provides:
 Versioned artifact storage backed by the local filesystem. Agents can save, load, list, and delete files (code, documents, data) that are delivered to the user as downloadable content.
 
 ```go
-import artifactfs "github.com/achetronic/adk-utils-go/artifact/filesystem"
+import artifactfs "github.com/achetronic/adk-utils-go/v2/artifact/filesystem"
 
 artifactService, _ := artifactfs.NewFilesystemService(artifactfs.FilesystemServiceConfig{
     BasePath: "data/artifacts",
@@ -233,7 +246,7 @@ Supports all ADK agent topologies: single agents, sequential delegation, Sequent
 ### Setup
 
 ```go
-import "github.com/achetronic/adk-utils-go/plugin/langfuse"
+import "github.com/achetronic/adk-utils-go/v2/plugin/langfuse"
 
 pluginCfg, shutdown, err := langfuse.Setup(&langfuse.Config{
     PublicKey:   os.Getenv("LANGFUSE_PUBLIC_KEY"),
@@ -303,7 +316,7 @@ Automatic context window management that prevents conversations from exceeding t
 The plugin requires a `ModelRegistry` to look up context window sizes. A built-in `CrushRegistry` is provided that fetches model metadata from [Crush's provider.json](https://raw.githubusercontent.com/charmbracelet/crush/main/internal/agent/hyper/provider.json) and refreshes every 6 hours:
 
 ```go
-import "github.com/achetronic/adk-utils-go/plugin/contextguard"
+import "github.com/achetronic/adk-utils-go/v2/plugin/contextguard"
 
 // 1. Start the registry (built-in, fetches from Crush)
 registry := contextguard.NewCrushRegistry()
@@ -426,7 +439,7 @@ go run ./examples/openai-client
 ## Requirements
 
 - Go 1.24+
-- [Google ADK](https://google.github.io/adk-docs/) v0.5.0+
+- [Google ADK](https://google.github.io/adk-docs/) v2.0.0+
 
 ## License
 

@@ -16,7 +16,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/achetronic/adk-utils-go/genai/common"
+	"github.com/achetronic/adk-utils-go/v2/genai/common"
 	"github.com/anthropics/anthropic-sdk-go"
 	"github.com/anthropics/anthropic-sdk-go/option"
 	"google.golang.org/adk/v2/model"

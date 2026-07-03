@@ -32,8 +32,8 @@ import (
 	"google.golang.org/adk/v2/tool"
 	"google.golang.org/genai"
 
-	genaiopenai "github.com/achetronic/adk-utils-go/genai/openai"
-	sessionredis "github.com/achetronic/adk-utils-go/session/redis"
+	genaiopenai "github.com/achetronic/adk-utils-go/v2/genai/openai"
+	sessionredis "github.com/achetronic/adk-utils-go/v2/session/redis"
 )
 
 const (

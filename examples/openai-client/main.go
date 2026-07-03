@@ -28,7 +28,7 @@ import (
 	"google.golang.org/adk/v2/session"
 	"google.golang.org/genai"
 
-	genaiopenai "github.com/achetronic/adk-utils-go/genai/openai"
+	genaiopenai "github.com/achetronic/adk-utils-go/v2/genai/openai"
 )
 
 func main() {

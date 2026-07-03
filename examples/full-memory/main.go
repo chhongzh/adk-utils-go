@@ -39,10 +39,10 @@ import (
 	"google.golang.org/adk/v2/tool"
 	"google.golang.org/genai"
 
-	genaiopenai "github.com/achetronic/adk-utils-go/genai/openai"
-	memorypostgres "github.com/achetronic/adk-utils-go/memory/postgres"
-	sessionredis "github.com/achetronic/adk-utils-go/session/redis"
-	memorytools "github.com/achetronic/adk-utils-go/tools/memory"
+	genaiopenai "github.com/achetronic/adk-utils-go/v2/genai/openai"
+	memorypostgres "github.com/achetronic/adk-utils-go/v2/memory/postgres"
+	sessionredis "github.com/achetronic/adk-utils-go/v2/session/redis"
+	memorytools "github.com/achetronic/adk-utils-go/v2/tools/memory"
 )
 
 const (

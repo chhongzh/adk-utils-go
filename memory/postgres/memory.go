@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/achetronic/adk-utils-go/memory/memorytypes"
+	"github.com/achetronic/adk-utils-go/v2/memory/memorytypes"
 	_ "github.com/lib/pq"
 	"google.golang.org/adk/v2/memory"
 	"google.golang.org/adk/v2/session"

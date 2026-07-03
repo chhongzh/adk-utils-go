@@ -38,8 +38,8 @@ import (
 	"google.golang.org/adk/v2/session"
 	"google.golang.org/genai"
 
-	genaianthropic "github.com/achetronic/adk-utils-go/genai/anthropic"
-	"github.com/achetronic/adk-utils-go/plugin/contextguard"
+	genaianthropic "github.com/achetronic/adk-utils-go/v2/genai/anthropic"
+	"github.com/achetronic/adk-utils-go/v2/plugin/contextguard"
 )
 
 func main() {

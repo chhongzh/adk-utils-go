@@ -1,4 +1,4 @@
-module github.com/achetronic/adk-utils-go
+module github.com/achetronic/adk-utils-go/v2
 
 go 1.25.7
 

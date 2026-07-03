@@ -31,9 +31,9 @@ import (
 	"google.golang.org/adk/v2/tool"
 	"google.golang.org/genai"
 
-	genaiopenai "github.com/achetronic/adk-utils-go/genai/openai"
-	memorypostgres "github.com/achetronic/adk-utils-go/memory/postgres"
-	memorytools "github.com/achetronic/adk-utils-go/tools/memory"
+	genaiopenai "github.com/achetronic/adk-utils-go/v2/genai/openai"
+	memorypostgres "github.com/achetronic/adk-utils-go/v2/memory/postgres"
+	memorytools "github.com/achetronic/adk-utils-go/v2/tools/memory"
 )
 
 const (

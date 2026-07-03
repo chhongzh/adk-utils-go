@@ -4,7 +4,7 @@ ADK plugin that exports traces to [Langfuse](https://langfuse.com) via OTLP/HTTP
 
 ## Package
 
-`github.com/achetronic/adk-utils-go/plugin/langfuse`
+`github.com/achetronic/adk-utils-go/v2/plugin/langfuse`
 
 ## Files
 
